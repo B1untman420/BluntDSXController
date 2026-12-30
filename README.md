@@ -22,7 +22,7 @@
 
 | | |
 |---|---|
-| **Any controller in** | Xbox, DualSense, DualShock 4, Switch Pro, 8BitDo, generic USB pads. If Windows can see it, Blunt DSX can read it. |
+| **Any controller in** | Xbox, DualSense, DualShock 4, Switch Pro, 8BitDo, generic USB pads. If Windows can see it, Blunt DSX can read it. That includes adapters such as the **Cronus Zen**, which shows up on a PC as a controller. |
 | **The right controller out** | Games see a real Xbox 360 or DualShock 4 controller, so they just work. No per-game patches. |
 | **No controller support? No problem** | Bind buttons to keys, a stick to WASD and the other stick to the mouse. Old PC games, emulators and desktop apps become couch-friendly. |
 | **Profiles that switch themselves** | Make one setup per game and Blunt DSX swaps to it when that game comes to the front. |
