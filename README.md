@@ -83,18 +83,22 @@ Controllers are read through [SDL3](https://www.libsdl.org/), which knows the la
 | | |
 |---|---|
 | **Windows 10 or 11** (64-bit) | |
-| **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** | To build and run the app. |
+| **[Visual Studio 2026](https://visualstudio.microsoft.com/)** | With the **.NET desktop development** workload, which includes everything needed to build the app. The free Community edition is fine. |
 | **[ViGEmBus driver](https://github.com/nefarius/ViGEmBus/releases/latest)** | Only for emulated Xbox / DualShock controllers. **You do not need to fetch it yourself:** on first start the app offers to download and install it for you. Keyboard and mouse output works without it. |
 
-### Build and run
+### Build it in Visual Studio
 
-```powershell
-git clone https://github.com/B1untman420/BluntDSXController.git
-cd BluntDSXController
-dotnet run -c Release
-```
+1. **Get the source.** Click the green **Code** button at the top of this page and choose **Download ZIP**, then unzip it. Or clone it from inside Visual Studio with **Clone a repository** and this address:
+   ```
+   https://github.com/B1untman420/BluntDSXController.git
+   ```
+2. **Open `BluntDSX.sln`** in Visual Studio.
+3. **Set the build type to `Release`** in the toolbar drop-down.
+4. **Press `F5`** to build and start it, or use **Build → Build Solution** to build only.
 
-That is the whole setup. The window opens with three starter profiles ready to go.
+Visual Studio downloads the two libraries the project uses by itself the first time you build. The finished program is `bin\Release\net10.0-windows\win-x64\BluntDSX.exe`.
+
+The window opens with three starter profiles ready to go.
 
 ### First steps
 
@@ -160,7 +164,7 @@ This is an early preview. Known gaps:
 - Adaptive trigger presets are a first pass and may need tuning on real DualSense hardware.
 - HidHide is not built in yet; hiding the physical controller is a manual step.
 - Gyro and touchpad input are not mapped yet.
-- There is no installer or pre-built download yet; build from source as shown above.
+- There is no installer or pre-built download yet; build it in Visual Studio as shown above.
 
 Bug reports and ideas are welcome in [Issues](../../issues).
 
@@ -168,6 +172,7 @@ Bug reports and ideas are welcome in [Issues](../../issues).
 
 | File | What is in it |
 |---|---|
+| [`BluntDSX.sln`](BluntDSX.sln) | The Visual Studio solution. Open this one. |
 | [`Engine.cs`](Engine.cs) | The input loop: finds controllers, reads them, applies deadzones and remapping, drives the outputs. |
 | [`Outputs.cs`](Outputs.cs) | The emulated controllers and the keyboard/mouse sender. |
 | [`Profile.cs`](Profile.cs) | Profiles, default bindings and saving to disk. |
