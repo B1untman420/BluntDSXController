@@ -1,5 +1,5 @@
-﻿<p align="center">
-  <img src="docs/images/banner.png" alt="Blunt DSX â€” use any controller in any game" width="100%">
+<p align="center">
+  <img src="docs/images/banner.png" alt="Blunt DSX — use any controller in any game" width="100%">
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ---
 
-## ðŸŽ® What it does
+## 🎮 What it does
 
 | | |
 |---|---|
@@ -33,7 +33,7 @@
   <img src="docs/images/output.png" alt="The Output tab: choose what games see" width="90%">
 </p>
 
-## âœ¨ Features
+## ✨ Features
 
 - **Emulate an Xbox 360 or DualShock 4 controller.** Each connected controller gets its own emulated one, so local multiplayer works.
 - **Keyboard and mouse output.** Every button, trigger and stick direction can press a key, a mouse button or the scroll wheel. Either stick can move the pointer or scroll.
@@ -47,7 +47,7 @@
 - **Settings save themselves.** No save button; every change is applied live and written to disk.
 - **Safe by design.** Held keys are released the moment you stop, and keyboard output pauses while the Blunt DSX window is in front so a controller button can never click its own settings.
 
-## ðŸ“¸ Screenshots
+## 📸 Screenshots
 
 | Button layout | Keyboard & mouse |
 |:---:|:---:|
@@ -59,24 +59,24 @@
 | <img src="docs/images/sticks.png" alt="Sticks and triggers tab"> | <img src="docs/images/lights-triggers.png" alt="Lights and adaptive triggers tab"> |
 | Deadzones, inversion and press points. | Lightbar colour and DualSense trigger effects. |
 
-## ðŸ”§ How it works
+## 🔧 How it works
 
 ```mermaid
 flowchart LR
-    A["ðŸŽ® Your controller<br/>Xbox Â· DualSense Â· Switch Pro Â· generic"] --> B["Blunt DSX<br/>deadzones Â· remapping Â· profiles"]
+    A["🎮 Your controller<br/>Xbox · DualSense · Switch Pro · generic"] --> B["Blunt DSX<br/>deadzones · remapping · profiles"]
     B --> C["Emulated Xbox 360 controller"]
     B --> D["Emulated DualShock 4 controller"]
     B --> E["Keyboard and mouse input"]
-    C --> G["ðŸ•¹ï¸ Your game"]
+    C --> G["🕹️ Your game"]
     D --> G
     E --> G
     G -. rumble .-> B
-    B -. rumble Â· lightbar Â· triggers .-> A
+    B -. rumble · lightbar · triggers .-> A
 ```
 
 Controllers are read through [SDL3](https://www.libsdl.org/), which knows the layout of hundreds of devices. Emulated controllers are created by the [ViGEmBus](https://github.com/nefarius/ViGEmBus) driver, so games see them as real hardware. Keyboard and mouse input is sent at scan-code level, which is what most games listen for.
 
-## ðŸš€ Getting started
+## 🚀 Getting started
 
 ### You need
 
@@ -100,12 +100,12 @@ That is the whole setup. The window opens with three starter profiles ready to g
 
 1. **Connect your controller.** It appears in the left panel with a live view of its sticks and buttons.
 2. **Pick a profile**, or make your own:
-   - *Xbox 360 controller* â€” the safe choice for almost every game.
-   - *DualShock 4 controller* â€” for games with PlayStation button prompts.
-   - *Keyboard + mouse* â€” for games with no controller support.
+   - *Xbox 360 controller* — the safe choice for almost every game.
+   - *DualShock 4 controller* — for games with PlayStation button prompts.
+   - *Keyboard + mouse* — for games with no controller support.
 3. **Press Start emulation.** The status pill turns green and your game sees the new controller.
 
-## ðŸ—‚ï¸ Profiles
+## 🗂️ Profiles
 
 A profile is one complete setup: what games see, the button layout, the key bindings, stick tuning and lighting. Use **New**, **Copy** and **Delete** in the profile card to manage them.
 
@@ -117,7 +117,7 @@ eldenring, GTA5
 
 Settings live in `%AppData%\BluntDSX\settings.json`.
 
-## ðŸ’¡ Tips and troubleshooting
+## 💡 Tips and troubleshooting
 
 <details>
 <summary><b>The game reacts twice to every button press</b></summary>
@@ -153,7 +153,7 @@ BluntDSX.exe --probe devices.txt
 Raise that stick's deadzone on the <b>Sticks & triggers</b> tab.
 </details>
 
-## ðŸš§ Project status
+## 🚧 Project status
 
 This is an early preview. Known gaps:
 
@@ -164,7 +164,7 @@ This is an early preview. Known gaps:
 
 Bug reports and ideas are welcome in [Issues](../../issues).
 
-## ðŸ§± Project layout
+## 🧱 Project layout
 
 | File | What is in it |
 |---|---|
@@ -176,7 +176,7 @@ Bug reports and ideas are welcome in [Issues](../../issues).
 | [`DriverInstaller.cs`](DriverInstaller.cs) | Downloads, verifies and starts the ViGEmBus installer. |
 | [`MainWindow.xaml`](MainWindow.xaml) / [`.cs`](MainWindow.xaml.cs) | The user interface. |
 
-## ðŸ™ Built with
+## 🙏 Built with
 
 - [SDL3](https://www.libsdl.org/) for controller input, via the native library shipped with [ppy/SDL3-CS](https://github.com/ppy/SDL3-CS)
 - [ViGEmBus](https://github.com/nefarius/ViGEmBus) and [ViGEm.NET](https://github.com/nefarius/ViGEm.NET) for emulated controllers
