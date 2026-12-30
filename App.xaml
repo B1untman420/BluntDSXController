@@ -1,0 +1,65 @@
+﻿<Application x:Class="BluntDSX.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ThemeMode="Dark">
+    <Application.Resources>
+        <SolidColorBrush x:Key="Bar" Color="#0CFFFFFF" />
+        <SolidColorBrush x:Key="Card" Color="#10FFFFFF" />
+        <SolidColorBrush x:Key="Line" Color="#1FFFFFFF" />
+        <SolidColorBrush x:Key="Dim" Color="#A6FFFFFF" />
+        <SolidColorBrush x:Key="Lit" Color="#FF3B82F6" />
+        <SolidColorBrush x:Key="Unlit" Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="Good" Color="#FF22C55E" />
+        <SolidColorBrush x:Key="Warn" Color="#FFF59E0B" />
+        <SolidColorBrush x:Key="WarnFill" Color="#26F59E0B" />
+        <SolidColorBrush x:Key="Go" Color="#FF16A34A" />
+        <SolidColorBrush x:Key="Halt" Color="#FFDC2626" />
+
+        <!-- Small upper-case label above a group of things -->
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Dim}" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource Card}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+
+        <Style x:Key="Glyph" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,1,7,0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <!-- The one big action button: solid colour set from code (green to start, red to stop) -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{StaticResource Go}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.72" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>

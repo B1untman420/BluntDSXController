@@ -1,0 +1,149 @@
+﻿<Window x:Class="BluntDSX.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Blunt DSX" Icon="app.ico" Width="1140" Height="800" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Top bar: what the app is, whether it is on, and the switch -->
+        <Border Grid.Row="0" Background="{StaticResource Bar}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="20,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Border CornerRadius="13" Padding="12,5" VerticalAlignment="Center" Margin="0,0,14,0" Background="{StaticResource Unlit}">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StateDot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center" Fill="Gray" />
+                            <TextBlock x:Name="StateText" Text="Stopped" />
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="RunButton" Style="{StaticResource PrimaryButton}" Width="190" Height="40" Click="RunButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="RunGlyph" Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="13" Margin="0,1,10,0" />
+                            <TextBlock x:Name="RunLabel" Text="Start emulation" FontSize="14" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <Image Source="app.ico" Width="34" Height="34" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Blunt DSX" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="Use any controller in any game" FontSize="12" Foreground="{StaticResource Dim}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="20,18,20,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <DockPanel Grid.Column="0" Margin="0,0,20,0">
+                <!-- Profile -->
+                <Border DockPanel.Dock="Top" Style="{StaticResource CardBorder}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource SectionLabel}" Text="PROFILE" />
+                        <ComboBox x:Name="ProfileBox" HorizontalAlignment="Stretch" DisplayMemberPath="Name"
+                                  SelectionChanged="ProfileBox_SelectionChanged"
+                                  ToolTip="A profile is one complete setup: what games see, the button layout and the key bindings. Make one per game if you like." />
+                        <TextBlock x:Name="ProfileSummary" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource Dim}" />
+                        <UniformGrid Columns="3" Margin="0,12,0,0">
+                            <Button HorizontalAlignment="Stretch" Margin="0,0,4,0" Click="NewProfile_Click"
+                                    ToolTip="Create a new profile with the standard settings">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE710;" />
+                                    <TextBlock Text="New" />
+                                </StackPanel>
+                            </Button>
+                            <Button HorizontalAlignment="Stretch" Margin="2,0,2,0" Click="DuplicateProfile_Click"
+                                    ToolTip="Make a copy of this profile to adjust for another game">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE8C8;" />
+                                    <TextBlock Text="Copy" />
+                                </StackPanel>
+                            </Button>
+                            <Button HorizontalAlignment="Stretch" Margin="4,0,0,0" Click="DeleteProfile_Click"
+                                    ToolTip="Delete this profile (asks first)">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE74D;" />
+                                    <TextBlock Text="Delete" />
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Driver status -->
+                <Border x:Name="DriverBox" DockPanel.Dock="Bottom" Style="{StaticResource CardBorder}" Margin="0,12,0,0" Padding="14,12">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="DriverDot" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="DriverTitle" FontWeight="SemiBold" />
+                        </StackPanel>
+                        <TextBlock x:Name="DriverText" TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource Dim}" />
+                        <Button x:Name="DriverButton" Margin="0,10,0,0" HorizontalAlignment="Left" Click="DriverButton_Click"
+                                ToolTip="Downloads the official ViGEmBus installer and starts it. Windows asks for permission once. This box turns green by itself when it is done.">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" />
+                                <TextBlock x:Name="DriverLabel" Text="Download and install driver" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Controllers -->
+                <TextBlock DockPanel.Dock="Top" Style="{StaticResource SectionLabel}" Text="CONNECTED CONTROLLERS" Margin="2,20,0,8" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <StackPanel x:Name="DeviceList" />
+                        <Border x:Name="NoDevices" Style="{StaticResource CardBorder}">
+                            <StackPanel>
+                                <TextBlock Text="No controller found" FontWeight="SemiBold" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Foreground="{StaticResource Dim}"
+                                           Text="Plug one in or pair it over Bluetooth. It appears here by itself, with a live view of its buttons and sticks." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+
+            <TabControl Grid.Column="1">
+                <TabItem Header="Output" ToolTip="What games see when you use your controller">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="OutputPanel" Margin="16" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="Button layout" ToolTip="Change which button does what on the emulated controller">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="PadPanel" Margin="16" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="Keyboard &amp; mouse" ToolTip="Make controller buttons press keys and move the mouse">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="KbmPanel" Margin="16" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="Sticks &amp; triggers" ToolTip="Deadzones, inverted axes and press points">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="SticksPanel" Margin="16" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="Lights &amp; adaptive triggers" ToolTip="Lightbar colour and DualSense trigger resistance">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="FeedbackPanel" Margin="16" />
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{StaticResource Bar}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="20,8">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="Changes are saved automatically" Foreground="{StaticResource Dim}" FontSize="12" />
+                <TextBlock x:Name="StatusText" Foreground="{StaticResource Dim}" FontSize="12" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
